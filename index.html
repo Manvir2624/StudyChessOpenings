@@ -9180,7 +9180,7 @@ let tools='<div class="tools">'+icon('reset','Restart',I('rotate-ccw'))+icon('un
 $(c===view?'bottom':'topbar').innerHTML='<div class="person">'+piece(c,'k')+color(c)+(player?'<span class="muted">· '+player+'</span>':'')+(c===view?turn:'')+'</div>'+(c===view?tools:'<div class="row">'+turn+'<button class="outline" data-a="side">'+I('repeat-2')+'' + (what()||imported?'Flip board':'Play as '+color(other(side)))+'</button></div>')
 }}
 function board(){
-const squares=view==='w'?SQUARES:[...SQUARES].reverse(),last=past.at(-1),legal=sel?g.moves({square:sel,verbose:true}).map(x=>x.to):[],want=available()&&!explore()&&(hint||!practice()&&prefs.guide)?next():null
+const squares=view==='w'?SQUARES:[...SQUARES].reverse(),last=past.at(-1),legal=sel?g.moves({square:sel,verbose:true}).map(x=>x.to):[],want=available()&&!explore()&&!wild()&&(hint||!practice()&&prefs.guide)?next():null
 let html=squares.map((s,i)=>{
 let p=g.get(s),d=(i+Math.floor(i/8))%2
 return '<button data-s="'+s+'" aria-label="'+s+(p?' '+color(p.color)+' '+names[p.type]:' empty')+'" class="sq '+(practice()&&clue===3&&next()?.[1]===s?'clue ':'')+(sel===s?'sel ':last&&[last.from,last.to].includes(s)?'last ':'')+(legal.includes(s)?'legal '+(p?'capture ':''):'')+(want?.[2]===s?'target':'')+'" style="--bg:var(--'+(d?'dark':'light')+');--fg:var(--'+(d?'light':'dark')+')">'+(p?piece(p.color,p.type):'')+(prefs.coords?((i%8?'':'<b>'+s[1]+'</b>')+(i<56?'':'<b class="file">'+s[0]+'</b>')):'')+'</button>'}).join('')
